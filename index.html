@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="程威的个人导航页">
+  <meta name="theme-color" content="#f4f0e8">
+  <title>程威的个人导航</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a" aria-hidden="true"></div>
+  <div class="ambient ambient-b" aria-hidden="true"></div>
+
+  <main class="shell">
+    <header class="top-status" aria-label="日期、时间和天气">
+      <div class="top-datetime">
+        <span id="date">正在读取日期</span>
+        <span class="status-divider">·</span>
+        <span id="clock" class="status-time">00:00</span>
+      </div>
+      <div class="top-weather" aria-live="polite">
+        <span id="weather-text">正在获取天气</span>
+        <strong id="weather-temp">--°</strong>
+        <span id="weather-icon" class="status-weather-icon">◌</span>
+        <span id="air-quality" class="air-quality" hidden></span>
+      </div>
+    </header>
+
+    <section class="search-wrap" aria-label="网页搜索">
+      <form id="search-form" class="search-box">
+        <button id="engine-button" class="engine-button" type="button" aria-expanded="false" aria-controls="engine-menu">
+          <span id="engine-mark" class="engine-mark"><img src="https://www.google.com/s2/favicons?domain=www.bing.com&sz=64" alt=""></span>
+          <span id="engine-name">Bing</span>
+          <span class="chevron">⌄</span>
+        </button>
+        <input id="search-input" type="search" autocomplete="off" placeholder="搜索整个互联网" aria-label="搜索内容">
+        <button class="search-submit" type="submit" aria-label="开始搜索">↗</button>
+      </form>
+      <div id="engine-menu" class="engine-menu" hidden></div>
+    </section>
+
+    <section class="content-head admin-only" aria-label="分类管理">
+      <span id="sync-status" hidden aria-live="polite"></span>
+      <button id="add-category" class="button button-primary" type="button">＋ 新建分类</button>
+    </section>
+
+    <div class="content-layout">
+      <section id="category-grid" class="category-grid" aria-live="polite"></section>
+
+      <aside class="memo-board" aria-labelledby="memo-title">
+        <div class="memo-head">
+          <div class="memo-heading">
+            <span class="memo-symbol">✓</span>
+            <h2 id="memo-title">备忘录</h2>
+            <span id="memo-count" class="memo-count">0 / 50</span>
+          </div>
+          <button id="add-memo" class="memo-add" type="button" aria-label="新建备忘" title="新建备忘">＋</button>
+        </div>
+        <div id="memo-list" class="memo-list"></div>
+      </aside>
+    </div>
+
+    <footer id="admin-trigger" title="双击进入编辑模式">
+      <div class="footer-signature">
+        <span>© <span id="year"></span> 程威</span>
+        <span id="admin-badge" class="admin-badge" hidden>编辑中</span>
+      </div>
+    </footer>
+  </main>
+
+  <dialog id="editor-dialog" class="dialog">
+    <form id="editor-form" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p id="dialog-kicker" class="eyebrow">EDIT</p>
+          <h3 id="dialog-title">编辑</h3>
+        </div>
+        <button class="icon-button" type="button" data-close aria-label="关闭">×</button>
+      </div>
+      <div id="editor-fields" class="fields"></div>
+      <div class="dialog-actions">
+        <button class="button button-ghost" type="button" data-close>取消</button>
+        <button class="button button-primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settings-dialog" class="dialog settings-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">MANAGE</p><h3>导航设置</h3></div>
+      <button class="icon-button" type="button" data-close-settings aria-label="关闭">×</button>
+    </div>
+    <div class="settings-section">
+      <div class="section-title"><h4>搜索引擎</h4><button id="add-engine" class="text-button" type="button">＋ 添加</button></div>
+      <div id="engine-settings" class="settings-list"></div>
+    </div>
+    <div class="settings-section">
+      <h4>安全设置</h4>
+      <form id="password-form" class="inline-form">
+        <input id="new-password" type="password" minlength="6" placeholder="输入新密码（至少 6 位）" required>
+        <button class="button button-primary" type="submit">修改密码</button>
+      </form>
+    </div>
+    <div class="settings-section danger-zone">
+      <div>
+        <h4>删除所有数据</h4>
+        <p>清除云端导航、备忘、旧版配置和本机缓存，密码恢复为 admin888。</p>
+      </div>
+      <button id="delete-all-data" class="button button-danger" type="button">删除所有数据</button>
+    </div>
+    <div class="dialog-actions split">
+      <button id="logout" class="button button-danger" type="button">退出编辑</button>
+      <button class="button button-ghost" type="button" data-close-settings>完成</button>
+    </div>
+  </dialog>
+
+  <dialog id="memo-view-dialog" class="dialog memo-view-dialog">
+    <div class="dialog-head">
+      <div><p class="eyebrow">MEMO</p><h3 id="memo-view-title">备忘</h3></div>
+      <button id="memo-view-close" class="icon-button" type="button" aria-label="关闭">×</button>
+    </div>
+    <article id="memo-view-content" class="markdown-body"></article>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js" defer></script>
+</body>
+</html>
