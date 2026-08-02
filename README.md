@@ -45,7 +45,9 @@
 - `_headers`
 - `functions/` 整个目录
 
-部署完成后可打开 `https://你的域名/styles.css?v=20260802-1`，确认能看到 `.content-layout`、`.memo-board` 等最新样式。如果页面仍异常，先使用强制刷新（Windows：`Ctrl+F5`），再检查 `/api/state`。
+部署完成后先打开首页源代码，确认存在 `<meta name="app-version" content="20260802-2">`；再打开 `https://你的域名/styles.css?v=20260802-2`，确认能看到 `.content-layout`、`.memo-board` 等最新样式。如果页面仍异常，先使用强制刷新（Windows：`Ctrl+F5`），再检查 `/api/state`。
+
+如果 CSS 和 JS 已是新版、但首页源代码没有上述 `app-version`，说明本次部署没有上传当前 `index.html`，或者自定义域名仍指向旧的生产部署。必须把整个项目目录作为一次完整部署发布，不能只替换 CSS、JS 或 `functions/`。
 
 构建命令填写 `exit 0`，输出目录填写 `.`（项目根目录）。`functions/` 中的接口会由 Cloudflare Pages 自动部署。
 
