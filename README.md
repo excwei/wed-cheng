@@ -35,6 +35,18 @@
 
 如果绑定后仍报错，检查自定义域名是否指向刚刚配置绑定的那个 Pages 项目，以及当前访问的是生产部署还是预览部署。
 
+### 部署后样式异常或分类消失
+
+项目通过带版本号的 `styles.css` 和 `app.js` 地址避免新 HTML 混用旧资源，并通过 `_headers` 要求浏览器和 Cloudflare 重新验证静态文件。重新部署时必须同时上传：
+
+- `index.html`
+- `styles.css`
+- `app.js`
+- `_headers`
+- `functions/` 整个目录
+
+部署完成后可打开 `https://你的域名/styles.css?v=20260802-1`，确认能看到 `.content-layout`、`.memo-board` 等最新样式。如果页面仍异常，先使用强制刷新（Windows：`Ctrl+F5`），再检查 `/api/state`。
+
 构建命令填写 `exit 0`，输出目录填写 `.`（项目根目录）。`functions/` 中的接口会由 Cloudflare Pages 自动部署。
 
 > 重要：不要使用 Cloudflare 控制台中的拖拽上传部署本项目。拖拽上传不会编译 `functions/` 目录，登录、云端保存和“删除所有数据”都会失效。请使用 Git 集成，或者在项目根目录通过 Wrangler 部署：`npx wrangler pages deploy . --project-name=<项目名称>`。
